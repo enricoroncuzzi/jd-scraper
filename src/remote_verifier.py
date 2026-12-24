@@ -167,19 +167,17 @@ _EXCERPT_SEPARATOR = " [...] "
 
 _OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 # Pins are perishable and kept independent of src/scorer.py so this stage does
-# not inherit a scoring pin change. Re-pinned from the 2026-10-21 free-model
-# eval (report section 6): the old Nemotron Super primary 404ed on every call
-# from 2026-10-20 10:13 Rome and the old third fallback is no longer in
-# OpenRouter's model list. Primary here is nvidia/nemotron-3.5-super-vl:free,
-# the candidate that best agreed with the stored Nemotron Super verdicts. The
-# array itself is what OpenRouter caps at 3 entries (a 6-entry list broke
-# scoring on 2026-09-01).
+# not inherit a scoring pin change. Re-pinned from the 2026-12-24 free-model
+# evaluation: Super VL agreed best with the stored verdicts (28 of 32), Ultra is
+# the next fallback, and Lightning (26 of 32) is the last resort. The array is
+# what OpenRouter caps at 3 entries (a 6-entry list broke scoring on 2026-09-01).
+# The 2.6B liquid model (answered ~30 h of scoring with noise in 2026-10) and the
+# dots preview (offered until 2026-12-31) stay out: an unknown entry can 400 the
+# whole request.
 _OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 _OPENROUTER_FALLBACK_MODELS = [
     "nvidia/nemotron-3-ultra-550b-a55b:free",
-    # One known-good fallback only (2026-10-29 seatbelt): the 2.6B liquid model once
-    # answered for ~30 h and inflated the digest, and the dots preview stops being
-    # offered on 2026-12-31 (an unknown entry can 400 the whole request).
+    "nvidia/nemotron-3.5-lightning:free",
 ]
 # Verification may use 4/10 of the account-wide daily request allowance.
 # Scoring and tailoring share that allowance and are not capped here.
