@@ -85,7 +85,7 @@ Return all {count} offers. Each must have: id (same as input), score (1-10), com
 
 _OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 # These pins are perishable. Re-pinned from the 2026-12-24 free-model
-# evaluation: Super VL agreed best with the stored scores among the models that
+# evaluation: Super VL agreed best with Ultra's stored scores among the models that
 # reliably answer (mean error 1.07 on 30 offers). Ultra answered no scoring call
 # on 2026-12-20, 12-21 and 12-24, so it is the first fallback, and Lightning
 # (error 1.80) the last resort. Scoring keeps
@@ -98,7 +98,7 @@ _OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 # ever returning an error to us. OpenRouter rejects extra_body["models"] with a 400
 # ("'models' array must have 3 items or fewer") above 3 entries - a 6-entry list
 # landed in 2026-09-01's diversification (#9) and broke every scoring request for
-# 2 days before being caught; keep this list at 3 entries or fewer, one per provider.
+# 2 days before being caught; keep this list at 3 entries or fewer.
 _OPENROUTER_FALLBACK_MODELS = [
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "nvidia/nemotron-3.5-lightning:free",
