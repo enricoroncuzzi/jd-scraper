@@ -141,19 +141,17 @@ def _prompt_version() -> str:
 _OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 # Same perishable pins as scoring and verification, kept as constants here so a
 # scoring pin change cannot silently retarget tailoring. Re-pinned from the
-# 2026-10-21 free-model eval (report section 6): the old Nemotron Super primary
-# 404ed on every call from 2026-10-20 10:13 Rome and the old third fallback is
-# no longer in OpenRouter's model list. Primary here is
-# nvidia/nemotron-3-ultra-550b-a55b:free, which the eval's tailoring output
-# passed the production validators 3/3.
+# 2026-12-24 free-model evaluation: Ultra stays primary because its cover letters
+# are rejected less often in production (20 of 178 calls against 9 of 40 for
+# Super VL), Super VL is the next fallback and Lightning (2 of 4) the last resort.
 # OpenRouter caps this array at 3 entries. method="function_calling" stays: the
 # primary does not advertise structured_outputs and function calling worked.
+# The 2.6B liquid model and the dots preview stay out: an unknown entry can 400
+# the whole request.
 _OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 _OPENROUTER_FALLBACK_MODELS = [
-    # One known-good fallback only (2026-10-29 seatbelt): the 2.6B liquid model once
-    # answered for ~30 h and inflated the digest, and the dots preview stops being
-    # offered on 2026-12-31 (an unknown entry can 400 the whole request).
     "nvidia/nemotron-3.5-super-vl:free",
+    "nvidia/nemotron-3.5-lightning:free",
 ]
 
 

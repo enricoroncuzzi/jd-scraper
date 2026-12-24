@@ -84,28 +84,28 @@ Return all {count} offers. Each must have: id (same as input), score (1-10), com
 
 
 _OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-# These pins are perishable. Re-pinned from the 2026-10-21 free-model eval
-# (report section 6): the old Nemotron Super primary 404ed on every call from
-# 2026-10-20 10:13 Rome and the old third fallback is no longer in
-# OpenRouter's model list. The primary here is
-# nvidia/nemotron-3-ultra-550b-a55b:free; it does not advertise
-# structured_outputs, so scoring keeps
-# with_structured_output(method="function_calling") below, the mode the eval
-# measured working on its calls. These pins stay independent of
+# These pins are perishable. Re-pinned from the 2026-12-24 free-model
+# evaluation: Super VL agreed best with Ultra's stored scores among the models that
+# reliably answer (mean error 1.07 on 30 offers). Ultra answered no scoring call
+# on 2026-12-20, 12-21 and 12-24, so it is the first fallback, and Lightning
+# (error 1.80) the last resort. Scoring keeps
+# with_structured_output(method="function_calling") below, the mode measured
+# working on these models. These pins stay independent of
 # src/remote_verifier.py's and src/tailor/generate.py's.
-_OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+_OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 # OpenRouter's native fallback mechanism: if the primary model is busy/rate-limited,
 # OpenRouter itself retries the request against the next model in this list before
 # ever returning an error to us. OpenRouter rejects extra_body["models"] with a 400
 # ("'models' array must have 3 items or fewer") above 3 entries - a 6-entry list
 # landed in 2026-09-01's diversification (#9) and broke every scoring request for
-# 2 days before being caught; keep this list at 3 entries or fewer, one per provider.
+# 2 days before being caught; keep this list at 3 entries or fewer.
 _OPENROUTER_FALLBACK_MODELS = [
-    "nvidia/nemotron-3.5-super-vl:free",
-    # One known-good fallback only (2026-10-29 seatbelt): the 2.6B liquid model once
-    # answered scoring for ~30 h and inflated the digest, and the dots preview stops
-    # being offered on 2026-12-31 (an unknown entry can 400 the whole request). A
-    # short list beats a wide one: a stalled stage is visible and fixed by one re-pin.
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    # Keep the list short and free of models that misbehave: the 2.6B liquid model
+    # answered scoring for ~30 h in 2026-10 and inflated the digest, and the dots
+    # preview is offered only until 2026-12-31 (an unknown entry can 400 the whole
+    # request).
 ]
 
 _PROMPT_VERSION = telemetry.prompt_version(_SYSTEM, _HUMAN)
